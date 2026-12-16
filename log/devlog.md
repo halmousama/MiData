@@ -1041,3 +1041,29 @@ both-OS dispatch run id on its head**. Plan for one dispatch after the final fix
   REBUILD_PLAN.md §7.4; updated Appendix C against the tree (P0-1/P0-2 delivered; AGENTS.md diet and
   remaining P0 crates still open).
 - Docs-only: `cargo xtask ci` green — `xtask ci: OK — every gate that can run has run and passed`.
+
+## 2026-12-16 — P0-10: AGENTS.md diet to a lean bootloader
+- `AGENTS.md`: **38 207 B → 12 257 B** (32.1% of original; target ≤ ~12 288 B, D27). Rules +
+  orientation + pointers only; procedures consolidated in their one authoritative home: workspace
+  layout added to `docs/architecture.md` §2; data/schema-completeness section added to
+  `docs/contributing.md` §10; rule text moved to `docs/contributing.md` §11 (rules 19–20 are new
+  from D34/D40; AGENTS keeps one-line summaries); task-loop/gate/add-command/add-screen/git/
+  parallel-agent text still lives in `docs/contributing.md` §1–§9; six merge conditions live in
+  `docs/review-templates.md`; §12 now points there. Section numbering preserved (§1–§12).
+- Rule-by-rule traceability table is in PR #15. Docs-only fast path; `cargo xtask ci` green
+  (`xtask ci: OK — every gate that can run has run and passed`).
+- Still open: P0-16 (D30 term-list hardening), P0-17 (EncodedValue smart constructors), then
+  P0-3 → P0-4 → P0-5 → P0-6 → P0-7 → P0-9; P0-8 ready.
+
+## 2026-12-16 — P0-10 fix round 1 (review findings R1–R8)
+- Corrected the pre-diet measurement everywhere to **38 207 B** (`git cat-file -s main:AGENTS.md`);
+  12 257 B is 32.1% of the original (was 36 436 / 33.6%). `docs/roadmap.md` stamp and focus lines
+  updated to P0-10 closed (P0-16/P0-17 ready alongside P0-3); `docs/gaps.md` P0-10 duplicate
+  **Evidence.** block merged and the stale "currently 36.4 KB" wording dropped.
+- Escalation list: `docs/contributing.md` §7 is now the single authoritative home (D34 additive
+  envelope, D35 Appendix A pre-approval, D36 weakening-based security reservation, D38 non-blocking);
+  `AGENTS.md` §7 reduced to a reserved/autonomy summary pointing there. Also: rule 6 pointer → §11;
+  pointer headings → `contributing §N`; new `docs/escalations.md` stub (D38) + orientation table row.
+- PR #15 body traceability relabeled: rules 19–20 marked new in this PR (D34/D40); "verbatim" dropped;
+  §7 rewrite disclosed. Docs-only fast path; `cargo xtask ci` green
+  (`xtask ci: OK — every gate that can run has run and passed`).

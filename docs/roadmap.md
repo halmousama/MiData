@@ -4,8 +4,8 @@
 > scope/exit-criteria here.** It exists because the orientation table points here for "scope, exit
 > criteria, current focus"; it adds no scope of its own. A phase-scope change is an amendment to the
 > plan, then a re-sync here — never the reverse (D27/A2).
-> **Updated:** 2026-10-30 (P0-15 — CI is manual-dispatch only, D32) · **Current focus:** **Phase 0 — Foundations —
-> P0-3 (`midata-store`)**
+> **Updated:** 2026-12-16 (P0-10 — AGENTS.md diet landed, 12 257 B) · **Current focus:** **Phase 0 —
+> Foundations — P0-3 (`midata-store`), with P0-16/P0-17 ready alongside**
 
 ## Current focus
 
@@ -19,7 +19,7 @@ The next task is **P0-3 — `midata-store` v0**: the SQLite engine, the forward-
 canonical latest-value queries that turn the domain vocabulary into a data foundation. P0-3 was blocked
 only on P0-2 being on `main`, so it is ready now. After it, the chain is P0-4 (`midata-engine`) → P0-5
 (`midata-app` shell) → P0-6 (onboarding + demo seed), with P0-7/P0-9 behind them. The `AGENTS.md` diet
-(P0-10) stays queued: the unblocking chain outranks it (still open, still owner-reviewed).
+(P0-10) is closed (2026-12-16); P0-16/P0-17 are ready alongside P0-3.
 
 Phase 0 closes only when its exit criteria below are met **and** the owner signs off; Phase 1 tasks
 are then populated in `docs/gaps.md`. One exit criterion changed meaning on 2026-10-30 (**D32**): the

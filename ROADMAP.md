@@ -3,10 +3,10 @@
 > **Stage:** Phase 0 in progress — workspace + `xtask` gate + ubuntu/windows CI landed (P0-1); the docs
 > truth pass is closed (P0-2f, PR #6); the two L0 product crates are on `main` (P0-2 re-land, PR #8);
 > CI is now **manual-dispatch only** (P0-15, D32)
-> **Last reviewed:** 2026-10-30 · **Last updated:** 2026-10-30 · **Change:** P0-15 — CI triggers reduced to
-> `workflow_dispatch` by owner ruling D32; phase-exit wording re-stamped (a dispatch, not an automatic run,
-> proves the both-OS gate)
-> **Current focus:** **Phase 0 — Foundations** (`docs/roadmap.md`, next task **P0-3**)
+> **Last reviewed:** 2026-12-16 · **Last updated:** 2026-12-16 · **Change:** P0-10 — `AGENTS.md` dieted
+> from 38 207 B to 12 257 B (lean bootloader: rules + orientation + pointers; procedures moved to one
+> authoritative home each)
+> **Current focus:** **Phase 0 — Foundations** (`docs/roadmap.md`, next task **P0-3** then P0-16/P0-17)
 
 MiData is a local-first livestock management and analysis desktop application — native Rust + egui, one
 SQLite file, offline, account-free, English + French, TND default. This page is the one-screen status
@@ -33,7 +33,7 @@ Numbers are measured, never estimated: they come from `docs/scorecard.md`, gener
 
 | Phase | State |
 |---|---|
-| 0 — Foundations | **in progress** — bootstrap (B0), extraction (P0-11), owner rulings (P0-12), workspace/CI (P0-1), CI manual-dispatch (P0-15), the docs truth pass (P0-2f), D30 enforcement (P0-14) and the L0 product crates (P0-2) done; 10 tasks open — 5 ready (P0-3, P0-8, P0-10, P0-16, P0-17), 5 blocked behind the store → engine → app chain |
+| 0 — Foundations | **in progress** — bootstrap (B0), extraction (P0-11), owner rulings (P0-12), workspace/CI (P0-1), CI manual-dispatch (P0-15), the docs truth pass (P0-2f), D30 enforcement (P0-14) and the L0 product crates (P0-2) done; 9 tasks open — 4 ready (P0-3, P0-8, P0-16, P0-17), 5 blocked behind the store → engine → app chain |
 | 1 — Core herd | not started |
 | 2 — Organization & rules | not started |
 | 3 — Analytics, dashboard, data I/O | not started |
@@ -57,9 +57,10 @@ Honest list, in the order it hurts:
 3. **Legacy parity is transcribed, not proven.** P0-11 extracted 485 oracle cases into
    `docs/oracles/`, but no test cites a scenario id yet, so inventory coverage still reads 0% — the
    parity number arrives with the Phase 0/1 code that passes those scenarios.
-4. **The constitution is still over budget.** `AGENTS.md` is **36 436 B** (35.6 KiB) against the amended
-   lean-bootloader target of ≤ ~12 KB (P0-10, policy amended by D27) — a context-economy problem that
-   taxes every session.
+4. **The constitution is now within budget.** `AGENTS.md` was dieted (P0-10, 2026-12-16) from 38 207 B
+   to **12 257 B** (≤ ~12 KB, D27) — rules + orientation + pointers, procedures in their one
+   authoritative home. Remaining Phase-0 process work: P0-16 (D30 term-list hardening) and P0-17
+   (`EncodedValue` smart constructors).
 5. **No packaging, no release process in code.** Installers, tags and the release checklist are Phase 7;
    nothing is shippable before then.
 
