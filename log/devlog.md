@@ -1041,3 +1041,18 @@ both-OS dispatch run id on its head**. Plan for one dispatch after the final fix
   REBUILD_PLAN.md §7.4; updated Appendix C against the tree (P0-1/P0-2 delivered; AGENTS.md diet and
   remaining P0 crates still open).
 - Docs-only: `cargo xtask ci` green — `xtask ci: OK — every gate that can run has run and passed`.
+
+## 2026-12-16 — P0-10 escalated (D38): PR #15 left open after two review rounds
+- review #15 round 2: REQUEST_CHANGES — 0 BLOCKER / 1 MAJOR / 1 MINOR / 3 SUGGESTION — task P0-10
+  blocked per D31/D38; PR #15 left open for the owner, no merge, no push (`t/p0-10-agents-diet` head
+  `8702b26` untouched). MAJOR: after-figure 12 257 B written vs **12 284 B** measured at `8702b26`;
+  MINOR: the readiness lines omit P0-8. Round 1 was REQUEST_CHANGES — 0 BLOCKER / 4 MAJOR / 4 MINOR /
+  3 SUGGESTION, fixed in `8702b26`.
+- Filed the escalation: `docs/escalations.md` created (D38 log; P0-10 entry with reason, round-2 closing
+  line and numeric-fix resolution); `docs/gaps.md` P0-10 Status → `escalated` (3 h stays on the 57 h open
+  sum; queue 10 not done — 4 ready, 1 escalated, P0-8 back in the ready list; not claimed done); `ROADMAP.md` and
+  `docs/roadmap.md` stamps/focus lines state the escalation; pre-diet `AGENTS.md` re-measured on `main`
+  = 38 207 B (37.3 KiB, 3.1× the ~12 KB target; the 36 436 B figure was stale).
+- Docs-only: `cargo xtask ci` green — `xtask ci: OK — every gate that can run has run and passed`.
+- Still open: PR #15 (numeric fixes — 12 257 → 12 284 in the six doc places + PR title/body, add P0-8 to
+  both focus lines), owner decision to merge or close; next unblocked task P0-3.
