@@ -103,6 +103,7 @@ ratchets, the gaps/inventory/scorecard/devlog doc system, the five-step task loo
 definition of done, the escalation list, parallelism rules, agent-hour estimates, offscreen snapshot
 verification and generated numbers. **Consequence:** the process artifacts are part of the product and
 are CI-enforced.
+**Superseded in part (D27, 2026-10-27):** the `AGENTS.md` size target is ≤ ~12 KB, not ≤8 KB.
 
 ### D15 — Legacy test scenarios are behaviour oracles
 **2026-10-27 (consultation).** The legacy 485-test suite is harvested *once* as acceptance criteria
