@@ -23,7 +23,7 @@ MiData is a **local-first livestock management/analysis desktop app**, **Rust on
 | `docs/inventory.md` | Feature coverage vs legacy spec — parity checklist with evidence |
 | `docs/scorecard.md` | **Generated** numbers — never hand-edited |
 | `docs/roadmap.md` / `ROADMAP.md` | Phases 0–7 + current focus / one-page status + stamps |
-| `docs/decisions.md` | ADR-lite log seeded from §15 |
+| `docs/decisions.md` · `docs/escalations.md` | ADR-lite log seeded from §15 · non-blocking escalations (D38) |
 | `docs/testing.md` / `docs/legacy-spec/PROJECT_REPORT.md` | Oracle map, fixtures, snapshots / legacy behaviour spec (reference only) |
 | `docs/ui-design.md` / `docs/i18n.md` | Design tokens, themes, widget kit / TSV catalogues + coverage |
 | `docs/review-templates.md` | Worker templates + six merge conditions |
@@ -51,7 +51,7 @@ Herds trust MiData as their only record: bad input or disk must yield an actiona
 3. **Latest-value only via the canonical store query** — never re-invent flattening; no N+1; encoding through domain constructors.
 4. **Species are data, never code** — registry + packs only; pig policy covers seeds/tests/docs.
 5. **Clean rebuild from spec** — never read legacy code; no legacy importer (D5); §3 anti-patterns banned.
-6. **Tests are the gate** — acceptance/graceful-failure/atomicity tests; `command_hunt` green; ratchets never lower (`contributing.md` §3).
+6. **Tests are the gate** — acceptance/graceful-failure/atomicity tests; `command_hunt` green; ratchets never lower (`contributing.md` §11).
 7. **UI thin and data-driven** — no domain logic in `midata-app`; serde state; theme tokens; `midata_*` keys.
 8. **Verify UI visually** — render offscreen, look at the PNG, seeded demo data only.
 9. **Never break Windows** — `std::path`/`directories`, no unix-only assumptions; local gate always, both-OS dispatch on exact head for non-docs merges (D32).
@@ -77,27 +77,33 @@ Five-step loop, DoD and the **gate block** (`cargo xtask ci`; never commit red):
 
 **Git discipline** (`docs/contributing.md` §6): one branch `t/<task-id>-<slug>`, **never push to `main`**; open a PR; owner or SUPERVISOR (D31) merges. Commit `<type>(<area>): <subject> [<task-id>]` + body + `Refs:`; **no `Co-Authored-By`, no AI-vendor/model names anywhere** (D30) — session/model notes only in gitignored `plan/`; enforced by `commit-msg` hook + banned-names gate (P0-14). Never commit red; goldens/`Cargo.lock`/generated docs travel in the same commit as their cause; no uncommitted work at session end (`git status`). Tag/force-push/history rewrite/push to main → §7. Code PRs need independent review (`docs/contributing.md` §9), APPROVE = 0 BLOCKER/MAJOR. Append terse `log/devlog.md` entry per task.
 
-## 6. Parallel agents → §8
+## 6. Parallel agents → contributing §8
 
 `docs/contributing.md` §8: one worktree + task branch per agent, own `CARGO_TARGET_DIR=target/agent-<name>`, one owner per crate/area, edit only your files, surgical re-reads of shared files, new modules over growing shared files, atomic `Cargo.toml` writes, never fix another agent's in-progress files.
 
 ## 7. Autonomy & escalation
 
-Don't block on decidable choices — decide and record in devlog. **D38 non-blocking:** a blocked task is marked `escalated` in `docs/gaps.md` + reason in `docs/escalations.md`, then continue to the next unblocked task. `plan/HOLD` is an absolute stop. **Owner-reserved:** destructive DDL / identity-column changes / flatten semantics / published machine keys (D34); deleting data beyond your own fixtures; deps outside Appendix A or major upgrades (D35); publishing, pushing to main, tagging; money/external services; real personal data; destructive git ops; weakening security-adjacent surfaces (§3.1 rows 8–10, §3.3, §3.4 sentinels, D36 — strengthening is agent-decidable); anything unclear. **Human-reserved:** planning/roadmap, release cutting, signing, branding/icon, UAT sign-off.
+Decide decidable choices and record them in the devlog. **Non-blocking (D38):** mark a blocked task
+`escalated` in `docs/gaps.md` + reason in `docs/escalations.md`, then continue; `plan/HOLD` is an
+absolute stop. **Owner-reserved:** destructive DDL/identity/flatten/published keys (D34); deps outside
+Appendix A or major upgrades (D35); weakening §3.1 rows 8–10, §3.3/§3.4 sentinels (D36 — strengthening
+is agent-decidable); deleting data beyond fixtures; publishing, pushing to `main`, tagging; money or
+external services; real personal data; destructive git ops; anything unclear. **Human-reserved:**
+planning/roadmap, releases, signing, branding/icon, UAT. **Full list:** `docs/contributing.md` §7.
 
 ## 8. Where things are tracked
 
 `REBUILD_PLAN.md` (§15 binding) · `ROADMAP.md` / `docs/roadmap.md` · `docs/gaps.md` · `docs/inventory.md` · `docs/scorecard.md` (generated) · `docs/decisions.md` · `docs/testing.md` · `docs/escalations.md` · `log/devlog.md` · `plan/` (gitignored).
 
-## 9. Data & schema (pointer → §10)
+## 9. Data & schema (pointer → contributing §10)
 
 `docs/contributing.md` §10: forward-only idempotent migrations with never-edited published files, D34 additive envelope + gates, no dead schema, add-column checklist, `#[serde(default)]` settings, backup = WAL checkpoint + `integrity_check` + timestamped copy (newest 10 kept), export/import round-trip, keyring-only secrets, seeded demo data only.
 
-## 10. Command → §4
+## 10. Command → contributing §4
 
 `docs/contributing.md` §4: thin dispatch in `midata-engine/src/<area>_cmds.rs`; logic in lowest fitting crate (`midata-domain` → `midata-store` → `midata-analytics` → `midata-ops`). Stable id, `title_key` EN+FR, `params_doc`, `enabled`, transactional `run`, one `audit_log` row, graceful-failure tests, `command_hunt` green, oracle in `docs/testing.md`.
 
-## 11. Screen → §5
+## 11. Screen → contributing §5
 
 `docs/contributing.md` §5: one `screens/<screen>.rs` + `Screen` variant + nav wiring; serde state + `midata_*` keys; widget kit + theme tokens only; behaviour via commands only; empty/loading/error states i18n'd; snapshot goldens viewed.
 

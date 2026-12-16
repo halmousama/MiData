@@ -217,18 +217,31 @@ exit-criteria summary. The legacy repo shipped 80 commits and zero tags; not onc
 inventory-row evidence (test names / snapshot paths) → scorecard numbers.`
 Every artifact links back to its origin; every task is reconstructable from git alone.
 
-## 7. Escalation — stop and ask the owner
+## 7. Escalation — owner-reserved decisions
 
-1. Any DB schema change (new table/column/index/migration) — migrations are owner-approved, never
-   smuggled into a feature task.
+1. **DB schema.** Destructive DDL, identity-column changes (D7), flatten semantics (§5.4) and published
+   machine keys are owner-reserved. Additive migrations inside the D34 envelope (birth-phase tables,
+   nullable/defaulted columns, non-unique indexes) with the ledger/knowledge gates of §10 are
+   agent-decidable — never smuggled into an unrelated feature task.
 2. Deleting or overwriting data beyond your own test fixtures (user data, the seeded demo baseline, mass
    golden regeneration).
-3. Adding, removing or upgrading a **dependency** (licence allowlist + maintenance review).
+3. **Dependencies.** Outside Appendix A, or a major-version upgrade — escalation (D35). Appendix A deps
+   are pre-approved at their annotated phase, pinned in `Cargo.lock`; record first-use self-write cost,
+   owning crate, licence and transitive count.
 4. Publishing, pushing to `main`, or tagging releases.
 5. Spending money or committing to external services.
 6. Anything involving real personal data.
 7. Destructive git operations (force-push, history rewrite).
-8. Anything the rules do not clearly cover — **when in doubt, leave it out.**
+8. **Security-adjacent surfaces.** Weakening §3.1 rows 8–10, §3.3 or §3.4 (loosening a cap, removing a
+   check, turning a refusal into a pass, opening a new execution path) is owner-reserved; implementing or
+   strengthening them is agent-decidable. Every sentinel test stays; deleting or `#[ignore]`-ing one fails
+   the gate (D36).
+9. Anything the rules do not clearly cover — **when in doubt, leave it out.**
+
+**Non-blocking (D38).** A blocked task is marked `escalated` in `docs/gaps.md` with its reason in
+`docs/escalations.md`; the run then moves to the next unblocked task. Never stop the run for a permission
+question. `plan/HOLD` remains an absolute stop. Two failures on one task, or a round-3 review, blocks that
+task — not the run.
 
 Human-reserved: overall planning and roadmap ownership, release cutting, signing, branding/icon, UAT
 sign-off. Everything else is yours to decide — decide it and record it in the devlog.

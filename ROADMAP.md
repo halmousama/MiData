@@ -4,7 +4,7 @@
 > truth pass is closed (P0-2f, PR #6); the two L0 product crates are on `main` (P0-2 re-land, PR #8);
 > CI is now **manual-dispatch only** (P0-15, D32)
 > **Last reviewed:** 2026-12-16 · **Last updated:** 2026-12-16 · **Change:** P0-10 — `AGENTS.md` dieted
-> from 36 436 B to 12 257 B (lean bootloader: rules + orientation + pointers; procedures moved to one
+> from 38 207 B to 12 257 B (lean bootloader: rules + orientation + pointers; procedures moved to one
 > authoritative home each)
 > **Current focus:** **Phase 0 — Foundations** (`docs/roadmap.md`, next task **P0-3** then P0-16/P0-17)
 
@@ -57,7 +57,7 @@ Honest list, in the order it hurts:
 3. **Legacy parity is transcribed, not proven.** P0-11 extracted 485 oracle cases into
    `docs/oracles/`, but no test cites a scenario id yet, so inventory coverage still reads 0% — the
    parity number arrives with the Phase 0/1 code that passes those scenarios.
-4. **The constitution is now within budget.** `AGENTS.md` was dieted (P0-10, 2026-12-16) from 36 436 B
+4. **The constitution is now within budget.** `AGENTS.md` was dieted (P0-10, 2026-12-16) from 38 207 B
    to **12 257 B** (≤ ~12 KB, D27) — rules + orientation + pointers, procedures in their one
    authoritative home. Remaining Phase-0 process work: P0-16 (D30 term-list hardening) and P0-17
    (`EncodedValue` smart constructors).
