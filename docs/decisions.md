@@ -357,6 +357,63 @@ known defect into the queue.
 review finding; inventing binding clauses for them would duplicate what P0-16/P0-17/P0-8 acceptance
 already say.
 
+### D34 — Schema evolution envelope
+**2026-12-16 (owner ruling — continuous-run authorization).** Additive migrations are agent-decidable:
+tables named in `REBUILD_PLAN.md` §5.2 in their birth phase, nullable/defaulted columns, non-unique
+indexes. Gates: append-only migration ledger (a published migration file is never edited — fixes are new
+migrations); `schema.golden` regenerated and diffed; an upgrade-from-fixture test asserting row counts
+and invariants before/after; a source scan rejecting `DROP`/`RENAME`/`DELETE FROM`/`UPDATE` in migration
+files without an owner tag; no dead schema (§5.1.5) and §9 completeness in the same change. Reserved to
+the owner: destructive DDL, identity-column changes (D7), flatten semantics (§5.4), published machine
+keys. Persisted machine keys are lowercase: `male`/`female`, `alive`/`sold`/`dead`. §5.2 DDL is fixed to
+match `midata-domain` in the same change.
+**Consequence:** schema work proceeds without a per-migration owner gate inside the additive envelope;
+anything outside it is an escalation per D38.
+
+### D35 — Appendix A dependencies pre-approved; version pinning and advisory checks
+**2026-12-16 (owner ruling — continuous-run authorization).** Appendix A dependencies are pre-approved
+at their annotated phase; pin versions in `Cargo.lock`. Outside Appendix A, or a major-version upgrade,
+is an escalation. Record at first use: self-write cost, owning crate, licence, transitive count. Add
+advisories and yanked checks to `deny.toml` (verify current `cargo-deny` key names from its docs, do not
+guess).
+**Consequence:** adding a listed dependency at its phase is agent-decidable; anything else still
+escalates.
+
+### D36 — Security reservation is weakening-based, not surface-based
+**2026-12-16 (owner ruling — continuous-run authorization).** D31 condition (4)'s reservation for §3.1
+rows 8–10, §3.3 and §3.4 is weakening-based, not surface-based. Implementing or strengthening those rows
+is agent-decidable. Weakening (loosening a cap, removing a check, turning a refusal into a pass, opening
+a new execution path) is owner-reserved. Every slug in §3.3/§3.4 carries a named sentinel test; deleting
+or `#[ignore]`-ing a sentinel fails the gate. Caps are a floor: tighten freely, loosen never. Keyring
+unavailable ⇒ typed `err.secrets.*` error, never a plaintext fallback.
+**Consequence:** agents may implement and harden security rows without escalation; any relaxation is an
+escalation, and sentinel tests are part of the merge gate.
+
+### D37 — D31 cycle budget lifted
+**2026-12-16 (owner ruling — continuous-run authorization).** The D31 cycle budget is lifted: run
+continuously. Every 10 merged tasks append a digest to `log/devlog.md` (merged, verdicts, escalations,
+next three) and continue — the digest is a record, not a stop. All other merge conditions and honesty
+rules stand unchanged.
+
+### D38 — Escalation is non-blocking
+**2026-12-16 (owner ruling — continuous-run authorization).** A blocked task is marked `escalated` in
+`docs/gaps.md` with its reason in `docs/escalations.md`; the run then moves to the next unblocked task.
+Never stop the run for a permission question. `plan/HOLD` remains an absolute stop if the owner creates
+it. Two failures on one task, or a round-3 review, blocks that task — not the run.
+
+### D39 — Phase progression delegated
+**2026-12-16 (owner ruling — continuous-run authorization).** When the open queue empties, populate the
+next phase's rows in `docs/gaps.md` from `REBUILD_PLAN.md` §14 (scope, exit criteria, oracle ids) and
+continue. Phase checkpoints are agent-verified: gate green, snapshots viewed, exit criteria evidenced in
+the devlog. Do NOT claim owner UAT, do NOT tag `m/phase-N` or `vX.Y.Z`, do NOT publish. Inventory
+evidence is agent-verified; the owner does one final review pass.
+
+### D40 — External-agent authority (binds P5/P6 implementation)
+**2026-12-16 (owner ruling — continuous-run authorization).** Per-door consent file re-read before every
+call; agent-supplied filesystem paths confined to declared roots; destructive commands from non-user
+actors stage and confirm through the same `pending_changes` path as the internal assistant. One policy
+engine, not two.
+
 ## 2. Open items with defaults (REBUILD_PLAN §16)
 
 These are not decisions yet — they are defaults that hold until the owner rules. Listed here so the

@@ -1022,3 +1022,12 @@ true by adding the note, and a duplicated round-1 line was deduped.
 
 **Consequence for the next cycle.** P0-3 (`midata-store`) is non-docs-only, so its merge report **owes a
 both-OS dispatch run id on its head**. Plan for one dispatch after the final fix round, before merging.
+
+## 2026-12-16 — D34–D40 recorded (owner ruling — continuous-run authorization)
+- `REBUILD_PLAN.md` §15: appended D34–D40 (schema evolution envelope, Appendix A dependency
+  pre-approval, weakening-based security reservation, continuous cycle, non-blocking escalation,
+  delegated phase progression, external-agent authority); header stamps bumped to v0.9-draft,
+  2026-12-16.
+- `docs/decisions.md`: mirrored D34–D40 in ADR form.
+- Docs-only: `cargo xtask ci` green — `xtask ci: OK — every gate that can run has run and passed`.
+  No code, no gate change. Still open: D33 is not yet in §15 (boot-state truth pass next).
