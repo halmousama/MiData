@@ -24,6 +24,9 @@ pub enum TermKind {
     /// An AI vendor or model name. A hit may be a genuine reference (an API dialect, a compatibility
     /// target, a document describing the ban) and is allowlisted with that reason.
     Vendor,
+    /// An absolute ban (D33): no reference exemption, no context carve-out and no allowlist path. A
+    /// hit is a violation everywhere, including a file that documents the ban.
+    Absolute,
 }
 
 /// One banned term: a stable id, its triage kind, and the lower-case needle matched against a line.
@@ -72,12 +75,22 @@ pub fn terms() -> Vec<Term> {
         term(concat!("gp", "t"), TermKind::Vendor),
         term(concat!("co", "pilot"), TermKind::Vendor),
         term(concat!("gem", "ini"), TermKind::Vendor),
-        term(concat!("deep", "seek"), TermKind::Vendor),
+        // The two D33 absolute-ban terms: they identify this project's own tooling and model
+        // sessions, not a third-party integration target, so the baseline can never allowlist them.
+        term(concat!("deep", "seek"), TermKind::Absolute),
         term(concat!("mis", "tral"), TermKind::Vendor),
         term(concat!("per", "plexity"), TermKind::Vendor),
         term(concat!("gr", "ok"), TermKind::Vendor),
         term(concat!("co", "dex"), TermKind::Vendor),
+        term(concat!("open", "code"), TermKind::Absolute),
     ]
+}
+
+/// True when `id` names a D33 absolute-ban term — no allowlist path exists for it.
+pub fn is_absolute(id: &str) -> bool {
+    terms()
+        .into_iter()
+        .any(|candidate| candidate.kind == TermKind::Absolute && candidate.id == id)
 }
 
 /// Every term hit in `text`, one entry per (line, term). Matching is case-insensitive and
@@ -150,6 +163,23 @@ mod tests {
                 "`{}` must be assembled from fragments, never written literally here",
                 candidate.id
             );
+        }
+    }
+
+    /// P0-16 (D33): the two absolute-ban terms are listed with their own kind, so `find` reports
+    /// them and triage cannot mistake them for an allowlistable vendor reference.
+    #[test]
+    fn absolute_terms_are_listed_and_found_as_absolute() {
+        let absolute: Vec<&str> = terms()
+            .into_iter()
+            .filter(|candidate| candidate.kind == TermKind::Absolute)
+            .map(|candidate| candidate.id)
+            .collect();
+        assert_eq!(absolute.len(), 2, "both D33 absolute terms must be listed");
+        for candidate in absolute {
+            let hits = find(&format!("a clean line\nmentions {candidate} here\n"));
+            assert_eq!(hits.len(), 1, "`{candidate}` must be found");
+            assert_eq!(hits[0].kind, TermKind::Absolute);
         }
     }
 

@@ -185,10 +185,12 @@ the fast local guard, the gate is the fact.
 
 The in-tree half of the rule is the same command: `cargo xtask banned-names` runs both term lists and
 fails on a new hit. Pre-existing hits are triaged in `docs/banned-names.baseline`
-(`path<TAB>term<TAB>reason`); `reason` is `reference` (an integration/compatibility target, or a
-document describing the ban) and `attribution` is never allowlisted. The allowlist is a ratchet — it
-may only shrink, and a stale entry (no matching hit) fails until the baseline is regenerated with
-`cargo xtask banned-names --write-baseline`.
+(`path<TAB>term<TAB>reason<TAB>count`, where `count` is the exact hit count observed when the row was
+triaged, so a second hit in an allowlisted file fails); `reason` is `reference` (an integration target,
+a compatibility target, or a document describing the ban) and `attribution` is never allowlisted. Terms
+under an absolute ban (D33) have no reference exemption and no allowlist path. The allowlist is a
+ratchet — it may only shrink, a recorded count may never be raised, and a stale entry (no matching
+hit) fails until the baseline is regenerated with `cargo xtask banned-names --write-baseline`.
 
 Example:
 
