@@ -1,8 +1,6 @@
 # Gaps — the ranked work queue
 
-> **Version:** v1 · **Updated:** 2026-10-31 (D33: the four items from run 1 ruled — R7a accepted with the
-> absolute-ban carve-out, R10 → P0-16, S1 → P0-17, the D12/A4 ADR spans folded into P0-8; P0-3 moved to
-> its schema-approval halt) · **Phase:** 0 — Foundations
+> **Version:** v1 · **Updated:** 2026-12-16 (P0-10 closed: `AGENTS.md` diet to 12 257 B; queue 9 open — 4 ready) · **Phase:** 0 — Foundations
 > **How to use it** (AGENTS.md §4): take the **highest-ranked unclaimed** entry, follow the five-step
 > task loop (AGENTS.md §5), and close it with evidence. Estimates are **agent-hours** — one agent,
 > sequential, including tests and docs — recalibrated after Phase 1 (`REBUILD_PLAN.md` §11.7).
@@ -28,7 +26,7 @@
 | 9 | P0-7 | `midata-cli` skeleton | feature | `commands` / `run` / `seed` — agent drivability from a terminal | 3 | P0-4, P0-6 | open |
 | 10 | P0-8 | Inventory v0 reconciliation (re-scoped) | docs | Turns the hand-written checklist into a machine-checkable contract | 2 | — | open |
 | 11 | P0-9 | Snapshots + gates polish | quality | Locks the Phase-0 exit criteria and the ratchets in place | 6 | P0-5, P0-6 | open |
-| 12 | P0-10 | `AGENTS.md` diet to a lean bootloader ≤ ~12 KB | docs | The bootloader is read every session; it is currently 36.4 KB (35.6 KiB) against a ~12 KB target | 3 | — (policy approved 2026-10-27, D27) | open |
+| 12 | P0-10 | `AGENTS.md` diet to a lean bootloader ≤ ~12 KB | docs | The bootloader is read every session; it is currently 36.4 KB (35.6 KiB) against a ~12 KB target | 3 | — (policy approved 2026-10-27, D27) | **done** (2026-12-16, PR #15; 12 257 B) |
 | 13 | P0-15 | CI manual-dispatch only (owner ruling D32) | infra/docs | Automatic CI on every push/PR costs wall-clock; the owner wants runs on demand only | 2 | — (owner ruling 2026-10-30) | **done** (2026-10-30, this PR) |
 | 14 | P0-16 | D30 term-list hardening: allowlist hit counts + absolute-ban carve-out (D33) | tooling | The allowlist is keyed `(path, term)`, so a second attribution line in an allowlisted file passes | 1.5 | P0-14 | open |
 | 15 | P0-17 | `EncodedValue`: private variants + smart constructors (D33) | quality | Public variants let `Num(NAN)` be built outside `encode`; the invariant belongs in the type | 1.5 | P0-2 | open |
@@ -37,13 +35,13 @@
 carrying an `AGENTS.md` §12 condition-3 escalation flag (D31): this row's Status reads `escalated`, or a
 local `plan/ESCALATE` marker exists alongside `plan/HOLD`).
 
-**Sum:** 57 agent-hours open (72 at queue start; P0-1 closed 10 h; P0-2f 1.5 h and P0-14 3 h added and
+**Sum:** 54 agent-hours open (P0-10 closed 2026-12-16: −3 h) (72 at queue start; P0-1 closed 10 h; P0-2f 1.5 h and P0-14 3 h added and
 closed 2026-10-30; **P0-2 re-landed and closed 8 h**, 2026-10-30; **P0-15 added 2 h and closed 2 h in the
 same PR**, 2026-10-30; **P0-16 (1.5 h) and P0-17 (1.5 h) added 2026-10-31** by D33, both open — so the open
-sum is 54 + 3 = 57 and the cumulative queue is now **81.5 h** = 78.5 + 1.5 + 1.5, re-derived from the
+sum is 57 − 3 (P0-10 closed 2026-12-16) = 54 and the cumulative queue is **81.5 h** = 78.5 + 1.5 + 1.5, re-derived from the
 table).
-Of the ten open rows, five are
-ready (`P0-3`, `P0-8`, `P0-10`, `P0-16`, `P0-17`) and five are blocked behind the store → engine → app
+Of the nine open rows, four are
+ready (`P0-3`, `P0-8`, `P0-16`, `P0-17`) and five are blocked behind the store → engine → app
 chain. Phase 0
 closes when every open row is `done` and the exit criteria in `docs/roadmap.md` are met. P0-11 (oracle
 extraction, 3 h) closed on 2026-10-26, P0-12 (owner rulings, 1.5 h) on 2026-10-27, P0-1 on 2026-10-27,
@@ -520,7 +518,7 @@ both OSes; baseline numbers in `docs/scorecard.md`.
 
 ---
 
-## P0-10 — `AGENTS.md` diet to a lean bootloader  ·  3 h  ·  rank 12
+## P0-10 — `AGENTS.md` diet to a lean bootloader  ·  3 h  ·  rank 12  ·  **done 2026-12-16 (PR #15)**
 
 **Kind:** docs · **Source:** `REBUILD_PLAN.md` §1.3 bullet 7, §11.1, Appendix C bullet 2; amended policy
 `REBUILD_PLAN.md` §15 **D27** (owner ruling 2026-10-27).
@@ -555,6 +553,15 @@ before commit, not a §7 escalation item).
 traceability table in the PR body, each row naming its new authoritative home) · no topic has two
 homes (grep for the moved headings) · orientation table still points at every doc · before/after byte
 counts in the devlog.
+
+**Evidence.** `wc -c AGENTS.md` = **12 257 B** (was 36 436 B; 33.6% of original). Moved content landed
+first in its one authoritative home: workspace layout → `docs/architecture.md` §2; data/schema
+completeness → `docs/contributing.md` §10; full iron-rule text → `docs/contributing.md` §11;
+task-loop/gate/add-command/add-screen/git/parallel-agent procedures already lived in
+`docs/contributing.md` §1–§9; six merge conditions already lived in `docs/review-templates.md`.
+`AGENTS.md` keeps condensed rules + orientation table + pointers; section numbering preserved so
+cross-references stay valid. Devlog: 2026-12-16 P0-10 entry. Docs-only fast-path review A+D, `cargo
+xtask ci` green.
 
 **Evidence.** `wc -c AGENTS.md`; traceability table in the PR body; devlog entry with the two byte
 counts.

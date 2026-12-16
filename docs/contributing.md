@@ -261,3 +261,55 @@ their files. Delete a finished agent's `target/agent-*` directory.
 - The reviewer never modifies code, never merges. The owner merges after APPROVE (D25); inside the
   D31 envelope the SUPERVISOR merges under the six D31 conditions (`AGENTS.md` §12).
 - Reports live as PR comments (canonical) + one devlog line each round.
+
+## 10. Keeping the data & schema complete
+
+Every table, column and persisted field stays complete across schema, storage, domain, exports and
+seeds — nothing is silently dropped from an export or backup.
+
+- **Migration ledger (D34).** Migrations live in `midata-store`, keyed by `PRAGMA user_version`,
+  forward-only and ordered. A published migration file is **never edited**: fixes are new migrations.
+  Each migration is idempotent (tested by running twice). Every additive migration (tables named in
+  `REBUILD_PLAN.md` §5.2 in their birth phase, nullable/defaulted columns, non-unique indexes) ships
+  with `schema.golden` regenerated and diffed plus an upgrade-from-fixture test asserting row counts
+  and invariants before/after. A source scan rejects `DROP`/`RENAME`/`DELETE FROM`/`UPDATE` in
+  migration files without an owner tag. Destructive DDL, identity-column changes (D7), flatten
+  semantics (§5.4) and published machine keys remain owner-reserved; persisted machine keys are
+  lowercase (`male`/`female`, `alive`/`sold`/`dead`).
+- **No dead schema.** Every table and column is read and written by shipped code in the same phase;
+  no table is created before the phase that uses it.
+- **Adding a column** updates, in the same change: migration + repository + domain type +
+  export/import mapping + seed generator + affected snapshots.
+- **Persisted settings structs** add new fields only as `#[serde(default)]` so older settings load.
+- **Backup** = WAL checkpoint + `PRAGMA integrity_check` + timestamped file copy; rotation keeps the
+  newest 10; the restore round-trip is tested.
+- **Exports and imports** (XLSX/CSV/PDF; PDF replaces the legacy "print cards", no direct printing in
+  v1) round-trip the full field set: identity columns + EAV latest-value semantics identical across
+  every surface.
+- **Secrets and personal data:** only the OS keyring stores secrets (D17); fixtures, screenshots and
+  docs use seeded demo data only, never real personal or farm data.
+
+## 11. Binding invariants (iron rules, authoritative text)
+
+> Moved from `AGENTS.md` §3 in the P0-10 diet (2026-12-16). AGENTS.md keeps a one-line summary + pointer per rule.
+
+1. **Everything is a command** in `midata-engine` (`<area>_cmds.rs` → `specs()` in `commands.rs`): stable `id` (`area.action`, never renamed/reused), `title_key`, `params_doc`, `enabled`, `run` → `Result<CommandOutput, CommandError>`, **exactly one `audit_log` row** (invertible → one undo step). Only pure view state is `app.*`. See `docs/contributing.md` §4, `docs/architecture.md` §3.
+2. **Identity vs EAV:** identity facts are `entities` columns; everything else `field_definitions` + `observations`. Never store identity as dynamic fields; new identity-like columns need owner approval in `docs/decisions.md`. Age **computed** from `birth_date`. Sire Male, dam Female, enforced in commands with graceful errors.
+3. **Latest-value:** max `recorded_on`, tie-break max `id`, via the canonical store window query only — never re-invent flattening, assume insertion order, or loop per entity (N+1). Encoding by `data_type` (one non-NULL column) through domain constructors only. See `docs/architecture.md` §4.
+4. **Species are data, never code:** no match arms/constants/branches enumerating species; defaults in `species` registry + pack manifests; adding "Camel" needs zero code changes. Pig policy spans seeds/tests/fixtures/docs/screenshots; a Phase-0 test asserts seeds emit only registry presets.
+5. **Clean rebuild from spec:** legacy code never an implementation source; no legacy importer (D5); §3 anti-pattern register binding (date-blind flattening, N+1 listing, dead schema, inert enums, logic in UI/CLI, committed artifacts, constant-derived secrets, in-memory confirmation tokens, hand-written numbers, mixed naming).
+6. **Tests are the gate:** every change ships tests; commands get happy path + **graceful-failure** (adversarial params → `Err`, never panic) + undo/audit where applicable. Store tests on tempfile DBs incl. migration idempotency; analytics assert known-value oracles; deterministic (seeded). `command_hunt` stays green. Oracle scenarios never regress; ratchets never lower (inventory ↑, i18n ↑, tests ↑, snapshot coverage ↑; file-budget ↓, clippy 0; met perf budget stays `enforce = true`). See `docs/contributing.md` §3.
+7. **UI thin and data-driven:** screens dispatch commands and render state; no domain logic in `midata-app`; state in serde structs; colours/radii/spacing from `theme` tokens (light + dark work); persistence keys in one constants module (`midata_*`). See `docs/ui-design.md`.
+8. **Verify UI visually:** render offscreen (`cargo test -p midata-app -- snapshot`, egui_kittest), **look at the PNG**; update goldens intentionally with before/after in the task record; FR spot-check on string changes, both themes on layout/token changes. Seeded demo data only — never real personal/farm data.
+9. **Never break Windows:** develop on Linux; CI ubuntu+windows is binding **when run**, but **D32** manual-dispatch only (`gh workflow run ci.yml --ref <branch>`) — nothing automatic; green Linux proves nothing about Windows. Use `std::path` + `directories`; no unix-only assumptions. Always-on proof is `cargo xtask ci`; a manual both-OS dispatch must be green on the **exact head being merged** before every phase gate, tag, or **every non-docs-only merge** (cite run id in the merge report; docs-only merges cite local gate only).
+10. **Time via `chrono`** only, no hand-rolled calendar math; persisted dates ISO-8601; `date_expression` sandbox exposes only `date_diff`, `date_add`, `current_date`; failed expression is false, never crashes.
+11. **Money `i64` minor units** + settings currency (default TND); no float money; convert/format only at UI edges; profitability in minor units end-to-end.
+12. **Every string through i18n:** `t!(translator, "key")` against TSV catalogues (`en.tsv` source, `fr.tsv` first-class) — UI, titles, `CommandError`s, insights, seed-pack labels. `cargo xtask i18n-coverage` never regresses; FR 100% (incl. engine messages) by end of Phase 6. See `docs/i18n.md`.
+13. **Hygiene: file budget, no dead anything:** soft cap 500 lines/file, alarm 800; `cargo xtask file-budget` violations only shrink; new areas in new files/modules (no `utils.rs`/`helpers.rs`/`common.rs`); unused code/tables/flags/deps deleted immediately (`cargo machete`); comments explain *why*; `pub` items documented; `cargo fmt` + `clippy -D warnings`.
+14. **Secrets & privacy:** OS keyring only (`keyring`) — never SQLite/settings/logs/constants; keyring unavailable → typed `err.secrets.*`, never plaintext fallback. Only network peer is configured LLM endpoint; no telemetry; no personal data in fixtures/docs/examples/commits. Every mutation writes its `audit_log` row (actor `user`/`ai`/`cli`/`seed`); AI-staged writes carry `batch_token`.
+15. **Dependencies gated (D35):** versions in `[workspace.dependencies]`; Appendix A deps pre-approved at annotated phase (pin in `Cargo.lock`; record first-use self-write cost, owning crate, licence, transitive count); outside Appendix A or major upgrade → escalation. Licence allowlist via `cargo-deny`; advisories + yanked checks in `deny.toml`. Banned: DuckDB, polars, any ORM, webview/server framework, `tokio`/`reqwest` outside `midata-ai`, `sqlparser` outside `midata-queryguard`, file-format crates outside `midata-exchange`.
+16. **Analytics single-engine, deterministic:** all stats/studies/pedigree math in `midata-analytics` — one code path for UI/CLI/widgets/AI; no second engine or parallel implementation. Insights are deterministic i18n templates; LLM never in analytics path.
+17. **AI writes staged, persisted, confirmed, audited (P5+):** never execute in a chat turn; persisted in `pending_changes` (SQLite, never in-memory) with single-use token + 5-min expiry, confirmation card, explicit user confirmation, audited with `batch_token`; restart-survival tested. All SQL (AI or dynamic widgets) through `midata-queryguard` only (L2, shared by `midata-ai` + engine commands; never duplicated/inside `midata-ai`): single SELECT/WITH (sqlparser AST), whitelisted columns, hard caps (5,000 rows / 50 KB result / 30 raw rows before summarization / 500 aggregated / 200-char strings / 32k-token context, 24k warning).
+18. **No committed build artifacts; generated docs stay generated:** `docs/scorecard.md` and generated stats marked GENERATED, from `cargo xtask stats`, CI-diffed, never hand-edited. Releases always tagged.
+19. **Data & schema completeness (D34):** additive migrations are agent-decidable inside the D34 envelope (birth-gated §5.2 tables, nullable/defaulted columns, non-unique indexes) with ledger/knowledge gates; destructive DDL, identity-column changes (D7), flatten semantics (§5.4), published machine keys owner-reserved. Persisted machine keys lowercase (`male`/`female`, `alive`/`sold`/`dead`). Full rules: `docs/contributing.md` §10.
+20. **External-agent authority (D40):** per-door consent file re-read before every call; agent-supplied paths confined to declared roots; destructive commands from non-user actors stage + confirm through `pending_changes`; one policy engine, not two.

@@ -66,6 +66,12 @@ Hard consequences:
   parallel **or** `widgets/` exceeds ~5k lines **or** the kit API is stable while screens churn; any
   `<area>_cmds.rs` that outgrows the budget splits into modules first, a crate last.
 
+**Workspace layout.** `crates/` holds the libraries above (born in the phase that first uses them);
+`apps/midata` is the eframe/wgpu binary (composition root; Phase-6 control server lives here);
+`apps/midata-cli` is the headless binary (`commands | run | seed | import | export | backup | restore |
+stats | mcp`); `xtask/` is the gate harness (`check-layers | file-budget | i18n-coverage | banned-names
+| stats | ci | bench | new-command | new-screen | seed`). A crate's `README.md` is its API contract.
+
 ## 3. The command seam
 
 ```text

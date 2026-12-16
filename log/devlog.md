@@ -1041,3 +1041,16 @@ both-OS dispatch run id on its head**. Plan for one dispatch after the final fix
   REBUILD_PLAN.md §7.4; updated Appendix C against the tree (P0-1/P0-2 delivered; AGENTS.md diet and
   remaining P0 crates still open).
 - Docs-only: `cargo xtask ci` green — `xtask ci: OK — every gate that can run has run and passed`.
+
+## 2026-12-16 — P0-10: AGENTS.md diet to a lean bootloader
+- `AGENTS.md`: **36 436 B → 12 257 B** (target ≤ ~12 288 B, D27). Rules + orientation + pointers only;
+  procedures consolidated in their one authoritative home: workspace layout added to
+  `docs/architecture.md` §2; data/schema-completeness section added to `docs/contributing.md` §10;
+  full 20-rule text moved to `docs/contributing.md` §11 (AGENTS keeps one-line summaries);
+  task-loop/gate/add-command/add-screen/git/parallel-agent text still lives in
+  `docs/contributing.md` §1–§9; six merge conditions live in `docs/review-templates.md`; §12 now
+  points there. Section numbering preserved (§1–§12).
+- Rule-by-rule traceability table is in PR #15. Docs-only fast path; `cargo xtask ci` green
+  (`xtask ci: OK — every gate that can run has run and passed`).
+- Still open: P0-16 (D30 term-list hardening), P0-17 (EncodedValue smart constructors), then
+  P0-3 → P0-4 → P0-5 → P0-6 → P0-7 → P0-9; P0-8 ready.
