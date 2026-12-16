@@ -1,7 +1,7 @@
 # Gaps — the ranked work queue
 
-> **Version:** v1 · **Updated:** 2026-12-16 (P0-10 escalated per D38 — two REQUEST_CHANGES review rounds
-> on PR #15, left open for the owner; queue 10 not done — 4 ready, 1 escalated) · **Phase:** 0 — Foundations
+> **Version:** v1 · **Updated:** 2026-12-16 (P0-16 closed — allowlist hit counts + D33 absolute-ban
+> carve-out; queue 9 not done — 3 ready, 1 escalated) · **Phase:** 0 — Foundations
 > **How to use it** (AGENTS.md §4): take the **highest-ranked unclaimed** entry, follow the five-step
 > task loop (AGENTS.md §5), and close it with evidence. Estimates are **agent-hours** — one agent,
 > sequential, including tests and docs — recalibrated after Phase 1 (`REBUILD_PLAN.md` §11.7).
@@ -29,25 +29,25 @@
 | 11 | P0-9 | Snapshots + gates polish | quality | Locks the Phase-0 exit criteria and the ratchets in place | 6 | P0-5, P0-6 | open |
 | 12 | P0-10 | `AGENTS.md` diet to a lean bootloader ≤ ~12 KB | docs | The bootloader is read every session; it is 38 207 B (37.3 KiB) on `main` against a ~12 KB target | 3 | — (policy approved 2026-10-27, D27) | **escalated** 2026-12-16 — PR #15 open after two REQUEST_CHANGES review rounds (`docs/escalations.md`) |
 | 13 | P0-15 | CI manual-dispatch only (owner ruling D32) | infra/docs | Automatic CI on every push/PR costs wall-clock; the owner wants runs on demand only | 2 | — (owner ruling 2026-10-30) | **done** (2026-10-30, this PR) |
-| 14 | P0-16 | D30 term-list hardening: allowlist hit counts + absolute-ban carve-out (D33) | tooling | The allowlist is keyed `(path, term)`, so a second attribution line in an allowlisted file passes | 1.5 | P0-14 | open |
+| 14 | P0-16 | D30 term-list hardening: allowlist hit counts + absolute-ban carve-out (D33) | tooling | The allowlist is keyed `(path, term)`, so a second attribution line in an allowlisted file passes | 1.5 | P0-14 | **done** (2026-12-16, this PR) |
 | 15 | P0-17 | `EncodedValue`: private variants + smart constructors (D33) | quality | Public variants let `Num(NAN)` be built outside `encode`; the invariant belongs in the type | 1.5 | P0-2 | open |
 
 **Status vocabulary:** `open` · `done` (always with its closure date and evidence) · `escalated` (a task
 carrying an `AGENTS.md` §12 condition-3 escalation flag (D31): this row's Status reads `escalated`, or a
 local `plan/ESCALATE` marker exists alongside `plan/HOLD`).
 
-**Sum:** 57 agent-hours open (72 at queue start; P0-1 closed 10 h; P0-2f 1.5 h and P0-14 3 h added and
+**Sum:** 55.5 agent-hours open (72 at queue start; P0-1 closed 10 h; P0-2f 1.5 h and P0-14 3 h added and
 closed 2026-10-30; **P0-2 re-landed and closed 8 h**, 2026-10-30; **P0-15 added 2 h and closed 2 h in the
-same PR**, 2026-10-30; **P0-16 (1.5 h) and P0-17 (1.5 h) added 2026-10-31** by D33, both open — so the open
-sum is 54 + 3 = 57 and the cumulative queue is now **81.5 h** = 78.5 + 1.5 + 1.5, re-derived from the
-table).
-Of the ten rows not yet `done`, four are
-ready (`P0-3`, `P0-8`, `P0-16`, `P0-17`), one is `escalated` (`P0-10` — PR #15 left open for the owner
+same PR**, 2026-10-30; **P0-16 (1.5 h) and P0-17 (1.5 h) added 2026-10-31** by D33, **P0-16 closed
+2026-12-16** — so the open sum is 57 − 1.5 = 55.5 and the cumulative queue is now **81.5 h** =
+78.5 + 1.5 + 1.5, re-derived from the table).
+Of the nine rows not yet `done`, three are
+ready (`P0-3`, `P0-8`, `P0-17`), one is `escalated` (`P0-10` — PR #15 left open for the owner
 after two REQUEST_CHANGES review rounds, `docs/escalations.md`), and five are blocked behind the
 store → engine → app chain. Phase 0
 closes when no row is `open` or `escalated` and the exit criteria in `docs/roadmap.md` are met. P0-11 (oracle
 extraction, 3 h) closed on 2026-10-26, P0-12 (owner rulings, 1.5 h) on 2026-10-27, P0-1 on 2026-10-27,
-P0-2f and P0-14 and P0-2 on 2026-10-30 — see §Closed.
+P0-2f and P0-14 and P0-2 on 2026-10-30, P0-16 on 2026-12-16 — see §Closed.
 
 ---
 
@@ -632,7 +632,7 @@ both change the same triage surface, so they are executed together in P0-16 rath
 
 ---
 
-## P0-16 — D30 term-list hardening: allowlist hit counts + the absolute-ban carve-out  ·  1.5 h  ·  rank 14
+## P0-16 — D30 term-list hardening: allowlist hit counts + the absolute-ban carve-out  ·  1.5 h  ·  rank 14  ·  **done 2026-12-16 (this PR)**
 
 **Kind:** tooling · **Source:** PR #7 review R10 (the `(path, term)` allowlist key) + **D33 ruling 1** and
 **ruling 2** (owner, 2026-10-31). Owner-scheduled ahead of rank order as gate-wait work while P0-3 sits at
@@ -652,10 +652,26 @@ the schema-approval halt.
 - The three reasons a hit can be allowlisted today stay: a reference, a documentation of the ban, an
   integration target. An absolute term rejects all three.
 
-**Evidence.** Tests: a new hit in an allowlisted file fails (the R10 defect reproduced, then fixed); an
-allowlisted count that shrinks passes and the ratchet records the shrink; an absolute term inside a file
-that *documents* the ban still fails; `--write-baseline` cannot emit a row for an absolute term; the
-`opencode` rephrase leaves the full-tree scan at zero hits for both absolute terms.
+**Outcome (2026-12-16).** Baseline rows are `path<TAB>term<TAB>reason<TAB>count`; `AllowlistEntry`
+carries `count`, `evaluate` fails when observed > recorded (allowing a shrink), and `render_baseline`
+refuses to raise a recorded count or emit a row for an absolute term. `xtask/src/terms.rs` gains
+`TermKind::Absolute`; the two D33 terms are in that kind, fragment-assembled, with `terms::is_absolute`
+consulted by parse/evaluate/render so no allowlist path exists (the parser rejects such a row outright).
+The pre-existing `log/devlog.md:355` line no longer carries the term; the regenerated baseline holds 5
+rows with exact counts (1, 1, 2, 3, 1) and the tree scan reports 0 hits for both absolute terms.
+`docs/contributing.md` §6 describes the count column and the absolute-ban carve-out. Tests: 171 (+8).
+
+**Evidence.** Tests in `xtask/src/attribution/tests.rs` and `xtask/src/terms.rs`:
+`a_second_hit_in_an_allowlisted_file_is_a_new_violation` (R10 reproduced, then fixed),
+`an_allowlisted_count_that_shrinks_passes_and_is_recorded`,
+`the_baseline_generator_refuses_to_raise_a_count`,
+`an_absolute_term_fails_even_in_a_ban_documenting_file`,
+`baseline_parser_rejects_an_absolute_term_row`,
+`the_baseline_generator_never_emits_an_absolute_term_row`,
+`absolute_terms_have_zero_hits_in_the_scanned_tree`, `absolute_terms_are_listed_and_found_as_absolute`;
+`term_literals_never_appear_in_their_own_source` still green; the R2 test
+`the_baseline_generator_refuses_an_attribution_claim` kept. `docs/banned-names.baseline` regenerated;
+`cargo xtask ci` green locally (`xtask ci: OK — every gate that can run has run and passed`).
 
 ---
 
@@ -750,6 +766,7 @@ owns it (same rule as `docs/testing.md` §8: a scenario is evidence, not decorat
 | P0-2f | Docs truth pass: roadmap focus line, closure-stamp DoD rule, P0-14 promotion | 2026-10-30 | `docs/roadmap.md` (focus + `Updated:`), `docs/contributing.md` (closure-stamp DoD), `docs/gaps.md` (P0-14 promoted, vocabulary, shortfall 8), root `ROADMAP.md` re-stamp under the declared round-1 scope amendment; PR #6; `log/devlog.md` |
 | P0-2 | `midata-domain` + `midata-i18n` (re-land) | 2026-10-30 | `crates/midata-domain/` (identity/value rules/age/money/pedigree/errors/clock + tests), `crates/midata-i18n/` (EN+FR catalogues, `t!`/`tf!`, coverage), `xtask/src/i18n/` (fatal gate, 11 tests), `docs/i18n-coverage.baseline` (`en_total: 19`), `docs/i18n.md` §1/§5/§6, `docs/architecture.md` §9 seams, `xtask/src/layers/rules.rs`; PR #8 (re-lands `cb4405c`; predecessor PR #3 closed unmerged); `log/devlog.md` |
 | P0-15 | CI manual-dispatch only (owner ruling D32) | 2026-10-30 | `.github/workflows/ci.yml` (`workflow_dispatch` only; ubuntu + windows matrix and every step unchanged), `AGENTS.md` §3 rule 9 + §12 condition (2a/2b) + §5 DoD, `REBUILD_PLAN.md` §15 D31 amended + D32 added, `docs/decisions.md` D31 supersession note + D32, `docs/review-templates.md` stage 5/6, `docs/contributing.md` §2 (dispatch commands, when required, dispatch-is-evidence) and DoD, `docs/roadmap.md` + `ROADMAP.md` exit-criterion truth-stamp, mechanism-proof dispatch **run 41136964128 @ 12d7ed2** (ubuntu ✅ / windows ✅); this PR; `log/devlog.md` |
+| P0-16 | D30 term-list hardening: allowlist hit counts + absolute-ban carve-out (D33) | 2026-12-16 | `xtask/src/terms.rs` (`TermKind::Absolute`, both D33 terms fragment-assembled, `is_absolute`), `xtask/src/attribution.rs` (counted baseline rows, shrink-only ratchet, absolute ban has no allowlist path), `xtask/src/attribution/tests.rs` (+7 tests), `docs/banned-names.baseline` (exact counts), `log/devlog.md:355` rephrased, `docs/contributing.md` §6; this PR; `log/devlog.md` |
 | D29 | Independent reviewer loop per PR | 2026-10-27 | `REBUILD_PLAN.md` §15 D29; `docs/decisions.md` D29; `docs/review-templates.md` (REVIEWER, FIX-ROUND); `docs/contributing.md` §9 |
 | D30 | Attribution repealed + `main` history scrubbed | 2026-10-27 | `REBUILD_PLAN.md` §15 D30; `docs/decisions.md` D30; `docs/contributing.md` §6; `log/devlog.md` |
 | D31 | Delegated merge authority and the autonomous cycle | 2026-10-27 | `REBUILD_PLAN.md` §15 D31; `AGENTS.md` §12; `docs/decisions.md` D31; `docs/review-templates.md` (SUPERVISOR, IMPLEMENTER kickoff); `log/devlog.md` |

@@ -352,7 +352,7 @@ change). Negative proof: temporary 1-key catalogues against `en_total: 2` failed
 shrank: 1 key(s), baseline records 2 …`; reverted. Unit test
 `ratchet_fails_when_the_en_catalogue_shrinks`.
 
-**R5 — deny + machete negative proofs.** Temporary path dependencies under `/tmp/opencode`:
+**R5 — deny + machete negative proofs.** Temporary path dependencies in a scratch directory:
 `temp-gpl` (`license = "GPL-3.0-only"`) made `cargo-deny check licenses` fail with `GPL-3.0-only …
 rejected: license is not explicitly allowed`; `temp-unused` was reported by `cargo-machete` as an
 unused dependency (exit 1). Both removed, `xtask/Cargo.toml` and `Cargo.lock` reverted.
@@ -1068,3 +1068,19 @@ both-OS dispatch run id on its head**. Plan for one dispatch after the final fix
   the reviewed head and again on the merge head — `xtask ci: OK — every gate that can run has run and
   passed`; (2b) not applicable (docs-only). Minors m1–m2 and S1 fixed before merge. No task code merged;
   PR #15 stays open for the owner.
+
+## 2026-12-16 — P0-16 · D30 term-list hardening (counted allowlist + D33 absolute-ban carve-out)
+- `docs/banned-names.baseline` rows now carry their exact observed hit count
+  (`path<TAB>term<TAB>reason<TAB>count`); `evaluate` fails when observed > recorded, passes a shrink and
+  records it via `--write-baseline`; the generator refuses to raise a recorded count; the R2
+  never-newly-allowlisted rule and its test are kept. Baseline regenerated: 5 rows, 8 measured hits,
+  counts 1/1/2/3/1.
+- `xtask/src/terms.rs`: `TermKind::Absolute`; the two D33 terms are fragment-assembled in that kind and
+  `terms::is_absolute` is enforced by parse/evaluate/render, so no allowlist path exists (parser
+  rejects such a row; render refuses to emit one even if previously recorded; a hit in a ban-documenting
+  file still fails). `log/devlog.md:355` rephrased; full-tree scan reports 0 hits for both absolute
+  terms; `term_literals_never_appear_in_their_own_source` stays green.
+- `docs/contributing.md` §6 describes the count column and the absolute-ban carve-out. Tests 163 → 171
+  (+8); `cargo xtask ci` green — `xtask ci: OK — every gate that can run has run and passed`.
+- Still open: P0-3 (next), P0-8, P0-17 ready; P0-10 escalated (PR #15); P0-4/P0-5/P0-6/P0-7/P0-9 blocked;
+  this branch awaits independent review.

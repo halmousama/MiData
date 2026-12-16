@@ -3,9 +3,9 @@
 > **Stage:** Phase 0 in progress — workspace + `xtask` gate + ubuntu/windows CI landed (P0-1); the docs
 > truth pass is closed (P0-2f, PR #6); the two L0 product crates are on `main` (P0-2 re-land, PR #8);
 > CI is now **manual-dispatch only** (P0-15, D32)
-> **Last reviewed:** 2026-12-16 · **Last updated:** 2026-12-16 · **Change:** P0-10 escalated per D38 after
-> two REQUEST_CHANGES review rounds on PR #15 (left open for the owner); queue 10 not done — 4 ready, 1 escalated, 5 blocked
-> (`P0-3`, `P0-8`, `P0-16`, `P0-17`); `AGENTS.md` re-measured at 38 207 B on `main`
+> **Last reviewed:** 2026-12-16 · **Last updated:** 2026-12-16 · **Change:** P0-16 closed (D30 term-list
+> hardening: counted allowlist rows + D33 absolute-ban carve-out); queue 9 not done — 3 ready, 1 escalated, 5 blocked
+> (`P0-3`, `P0-8`, `P0-17`); P0-10 remains escalated (PR #15 open, D38); `AGENTS.md` re-measured at 38 207 B on `main`
 > **Current focus:** **Phase 0 — Foundations** (`docs/roadmap.md`, next task **P0-3**)
 
 MiData is a local-first livestock management and analysis desktop application — native Rust + egui, one
@@ -18,7 +18,7 @@ report; the binding detail lives in `REBUILD_PLAN.md` (§15 Decision Log wins an
 | Metric | Now | Target (v1.0 gate) |
 |---|---|---|
 | Inventory coverage (done rows with evidence) | **0 / 222 rows — 0%** | ≥ 90% of the KEEP list |
-| Tests | **163** (domain + i18n + `xtask`) | ≥ 300 (ratchet from Phase 1) |
+| Tests | **171** (domain + i18n + `xtask`) | ≥ 300 (ratchet from Phase 1) |
 | Crates in the workspace | **3** (`xtask`, `midata-domain`, `midata-i18n`) | 11 crates + 2 apps + xtask |
 | Screens with snapshot goldens | **0 / 11** (the `REBUILD_PLAN.md` §7.1 screens) | every screen ≥ 1 golden |
 | i18n coverage (EN / FR) | **EN 100% (19 keys) · FR 19/19 (100%)** | EN 100% · FR 100% |
@@ -33,7 +33,7 @@ Numbers are measured, never estimated: they come from `docs/scorecard.md`, gener
 
 | Phase | State |
 |---|---|
-| 0 — Foundations | **in progress** — bootstrap (B0), extraction (P0-11), owner rulings (P0-12), workspace/CI (P0-1), CI manual-dispatch (P0-15), the docs truth pass (P0-2f), D30 enforcement (P0-14) and the L0 product crates (P0-2) done; 10 tasks not done — 4 ready (P0-3, P0-8, P0-16, P0-17), 1 escalated (P0-10) (PR #15 left open after two REQUEST_CHANGES review rounds, D38), 5 blocked behind the store → engine → app chain |
+| 0 — Foundations | **in progress** — bootstrap (B0), extraction (P0-11), owner rulings (P0-12), workspace/CI (P0-1), CI manual-dispatch (P0-15), the docs truth pass (P0-2f), D30 enforcement (P0-14), D30 term-list hardening (P0-16) and the L0 product crates (P0-2) done; 9 tasks not done — 3 ready (P0-3, P0-8, P0-17), 1 escalated (P0-10) (PR #15 left open after two REQUEST_CHANGES review rounds, D38), 5 blocked behind the store → engine → app chain |
 | 1 — Core herd | not started |
 | 2 — Organization & rules | not started |
 | 3 — Analytics, dashboard, data I/O | not started |

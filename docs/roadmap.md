@@ -4,8 +4,8 @@
 > scope/exit-criteria here.** It exists because the orientation table points here for "scope, exit
 > criteria, current focus"; it adds no scope of its own. A phase-scope change is an amendment to the
 > plan, then a re-sync here — never the reverse (D27/A2).
-> **Updated:** 2026-12-16 (P0-10 escalated per D38 — PR #15 open after two REQUEST_CHANGES review rounds,
-> `docs/escalations.md`) · **Current focus:** **Phase 0 — Foundations —
+> **Updated:** 2026-12-16 (P0-16 closed — D30 term-list hardening; P0-10 escalated per D38 — PR #15 open
+> after two REQUEST_CHANGES review rounds, `docs/escalations.md`) · **Current focus:** **Phase 0 — Foundations —
 > P0-3 (`midata-store`)**
 
 ## Current focus
@@ -14,7 +14,7 @@
 value vocabulary, typed errors, age/money/pedigree rules) and `midata-i18n` (EN+FR catalogues with a
 fatal coverage gate) landed with **P0-2 (re-land, 2026-10-30, PR #8)**, which merged the original work
 (`cb4405c`, PR #3 closed unmerged) forward onto current `main` rather than rewriting it. The gate is
-unchanged and green, and the scorecard now measures 3 crates and 163 tests.
+unchanged and green, and the scorecard now measures 3 crates and 171 tests.
 
 The next task is **P0-3 — `midata-store` v0**: the SQLite engine, the forward-only migrations and the
 canonical latest-value queries that turn the domain vocabulary into a data foundation. P0-3 was blocked
@@ -22,7 +22,8 @@ only on P0-2 being on `main`, so it is ready now. After it, the chain is P0-4 (`
 (`midata-app` shell) → P0-6 (onboarding + demo seed), with P0-7/P0-9 behind them. The `AGENTS.md` diet
 (P0-10) is **escalated** (D38): the work sits on `t/p0-10-agents-diet` and PR #15, which two
 REQUEST_CHANGES review rounds left open for the owner, so it is out of the ready list
-(`docs/escalations.md`); ready now are `P0-3`, `P0-8`, `P0-16`, `P0-17`.
+(`docs/escalations.md`); ready now are `P0-3`, `P0-8`, `P0-17`. P0-16 landed the D30 term-list hardening
+(counted allowlist rows + the D33 absolute-ban carve-out).
 
 Phase 0 closes only when its exit criteria below are met **and** the owner signs off; Phase 1 tasks
 are then populated in `docs/gaps.md`. One exit criterion changed meaning on 2026-10-30 (**D32**): the
