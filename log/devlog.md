@@ -1031,3 +1031,13 @@ both-OS dispatch run id on its head**. Plan for one dispatch after the final fix
 - `docs/decisions.md`: mirrored D34–D40 in ADR form.
 - Docs-only: `cargo xtask ci` green — `xtask ci: OK — every gate that can run has run and passed`.
   No code, no gate change. Still open: D33 is not yet in §15 (boot-state truth pass next).
+
+## 2026-12-16 — Boot-state truth pass
+- Boot-state truth pass: added D33 to REBUILD_PLAN.md §15 (it was in docs/decisions.md and gaps only);
+  reconciled ROADMAP.md to gaps.md (10 open, 5 ready: P0-3, P0-8, P0-10, P0-16, P0-17); corrected
+  AGENTS.md §5 to state D30 is enforced by the commit-msg hook and banned-names term list (P0-14);
+  unified REBUILD_PLAN.md version strings to v0.9-draft (header/footer/log line); marked D14's ≤8 KB
+  target superseded by D27 (≤ ~12 KB); fixed `t!("key")` → `t!(translator, "key")` in AGENTS.md §3 and
+  REBUILD_PLAN.md §7.4; updated Appendix C against the tree (P0-1/P0-2 delivered; AGENTS.md diet and
+  remaining P0 crates still open).
+- Docs-only: `cargo xtask ci` green — `xtask ci: OK — every gate that can run has run and passed`.

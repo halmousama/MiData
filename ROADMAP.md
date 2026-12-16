@@ -33,7 +33,7 @@ Numbers are measured, never estimated: they come from `docs/scorecard.md`, gener
 
 | Phase | State |
 |---|---|
-| 0 — Foundations | **in progress** — bootstrap (B0), extraction (P0-11), owner rulings (P0-12), workspace/CI (P0-1), CI manual-dispatch (P0-15), the docs truth pass (P0-2f), D30 enforcement (P0-14) and the L0 product crates (P0-2) done; 8 tasks open — 3 ready (P0-3, P0-8, P0-10), 5 blocked behind the store → engine → app chain |
+| 0 — Foundations | **in progress** — bootstrap (B0), extraction (P0-11), owner rulings (P0-12), workspace/CI (P0-1), CI manual-dispatch (P0-15), the docs truth pass (P0-2f), D30 enforcement (P0-14) and the L0 product crates (P0-2) done; 10 tasks open — 5 ready (P0-3, P0-8, P0-10, P0-16, P0-17), 5 blocked behind the store → engine → app chain |
 | 1 — Core herd | not started |
 | 2 — Organization & rules | not started |
 | 3 — Analytics, dashboard, data I/O | not started |
