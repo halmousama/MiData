@@ -3,8 +3,8 @@
 > **Stage:** Phase 0 in progress — workspace + `xtask` gate + ubuntu/windows CI landed (P0-1); the docs
 > truth pass is closed (P0-2f, PR #6); the two L0 product crates are on `main` (P0-2 re-land, PR #8);
 > CI is now **manual-dispatch only** (P0-15, D32)
-> **Last reviewed:** 2026-10-30 · **Last updated:** 2026-12-16 · **Change:** P0-10 escalated per D38 after
-> two REQUEST_CHANGES review rounds on PR #15 (left open for the owner); queue 10 open — 4 ready
+> **Last reviewed:** 2026-12-16 · **Last updated:** 2026-12-16 · **Change:** P0-10 escalated per D38 after
+> two REQUEST_CHANGES review rounds on PR #15 (left open for the owner); queue 10 not done — 4 ready, 1 escalated, 5 blocked
 > (`P0-3`, `P0-8`, `P0-16`, `P0-17`); `AGENTS.md` re-measured at 38 207 B on `main`
 > **Current focus:** **Phase 0 — Foundations** (`docs/roadmap.md`, next task **P0-3**)
 
@@ -33,7 +33,7 @@ Numbers are measured, never estimated: they come from `docs/scorecard.md`, gener
 
 | Phase | State |
 |---|---|
-| 0 — Foundations | **in progress** — bootstrap (B0), extraction (P0-11), owner rulings (P0-12), workspace/CI (P0-1), CI manual-dispatch (P0-15), the docs truth pass (P0-2f), D30 enforcement (P0-14) and the L0 product crates (P0-2) done; 10 tasks open — 4 ready (P0-3, P0-8, P0-16, P0-17), P0-10 escalated (PR #15 left open after two REQUEST_CHANGES review rounds, D38), 5 blocked behind the store → engine → app chain |
+| 0 — Foundations | **in progress** — bootstrap (B0), extraction (P0-11), owner rulings (P0-12), workspace/CI (P0-1), CI manual-dispatch (P0-15), the docs truth pass (P0-2f), D30 enforcement (P0-14) and the L0 product crates (P0-2) done; 10 tasks not done — 4 ready (P0-3, P0-8, P0-16, P0-17), 1 escalated (P0-10) (PR #15 left open after two REQUEST_CHANGES review rounds, D38), 5 blocked behind the store → engine → app chain |
 | 1 — Core herd | not started |
 | 2 — Organization & rules | not started |
 | 3 — Analytics, dashboard, data I/O | not started |

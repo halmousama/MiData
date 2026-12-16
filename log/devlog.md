@@ -1056,3 +1056,15 @@ both-OS dispatch run id on its head**. Plan for one dispatch after the final fix
 - Docs-only: `cargo xtask ci` green — `xtask ci: OK — every gate that can run has run and passed`.
 - Still open: PR #15 (numeric fixes — 12 257 → 12 284 in the six doc places + PR title/body, add P0-8 to
   both focus lines), owner decision to merge or close; next unblocked task P0-3.
+
+## 2026-12-16 — PR #16 review + merge report (P0-10 escalation record)
+- review #16 round 1: APPROVE — 0 BLOCKER / 0 MAJOR / 2 MINOR / 2 SUGGESTION — docs-only fast path
+  (A + D); gate green on reviewed head `ae005f6` (summary verdict, 2 MINOR: ROADMAP Last reviewed stamp,
+  "10 tasks open" wording; 2 SUGGESTION).
+- **Merge report (D31 condition 5).** PR #16 squash-merged: docs-only escalation record for task
+  P0-10 — `docs/escalations.md` created (D38 entry: two REVIEW_CHANGES rounds, PR #15 left open for the
+  owner, numeric-fix resolution), P0-10 row marked `escalated` in `docs/gaps.md`, ROADMAP/roadmap/devlog
+  reconciled (10 not done — 4 ready, 1 escalated, 5 blocked). Condition (2a): `cargo xtask ci` green on
+  the reviewed head and again on the merge head — `xtask ci: OK — every gate that can run has run and
+  passed`; (2b) not applicable (docs-only). Minors m1–m2 and S1 fixed before merge. No task code merged;
+  PR #15 stays open for the owner.

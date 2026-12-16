@@ -45,7 +45,7 @@ Of the ten rows not yet `done`, four are
 ready (`P0-3`, `P0-8`, `P0-16`, `P0-17`), one is `escalated` (`P0-10` — PR #15 left open for the owner
 after two REQUEST_CHANGES review rounds, `docs/escalations.md`), and five are blocked behind the
 store → engine → app chain. Phase 0
-closes when every open row is `done` and the exit criteria in `docs/roadmap.md` are met. P0-11 (oracle
+closes when no row is `open` or `escalated` and the exit criteria in `docs/roadmap.md` are met. P0-11 (oracle
 extraction, 3 h) closed on 2026-10-26, P0-12 (owner rulings, 1.5 h) on 2026-10-27, P0-1 on 2026-10-27,
 P0-2f and P0-14 and P0-2 on 2026-10-30 — see §Closed.
 
